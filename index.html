@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthony Renieris</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2032%2032%22%20fill=%22none%22%20stroke=%22%23111%22%20stroke-width=%222.4%22%20stroke-linecap=%22square%22%20stroke-linejoin=%22miter%22%3E%3Cpath%20d=%22M3%2027%209.5%205%2016%2027M6%2019h7M19%2027V5h5.5a5.5%205.5%200%200%201%200%2011H19M24%2016l5%2011%22/%3E%3C/svg%3E">
+<meta property="og:title" content="Anthony Renieris">
+<meta property="og:description" content="Photographer, videographer and certified lifeguard. Greater Toronto Area.">
+<meta property="og:url" content="https://anto9167.com">
+<meta name="description" content="Photographer, videographer and certified lifeguard. Greater Toronto Area.">
+<style>
+:root{color-scheme:light;--bg:#efefed;--ink:#111;--mute:#8a8a86;--line:#d2d2ce;--box:#dcdcd8}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:12px/1.5 "Helvetica Neue",Helvetica,Arial,sans-serif;text-transform:uppercase;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--mute)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+.w{max-width:1300px;margin:0 auto}
+header{position:fixed;inset:0 0 auto;z-index:3;background:var(--bg);padding:22px 24px}
+header .w{display:flex;justify-content:space-between;gap:16px}
+header nav{display:flex;gap:22px}
+.brand{display:flex;align-items:center;gap:10px}.brand svg{width:18px;height:18px;flex:none}
+main{padding:0 24px}
+section{padding-top:150px}
+.label{color:var(--mute);margin-bottom:22px;display:flex;justify-content:space-between}
+
+/* intro */
+.intro{min-height:88svh;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:6vh}
+.intro h1{font-weight:500;font-size:clamp(44px,9vw,128px);line-height:.92;letter-spacing:-.04em}
+.intro .sub{font-size:clamp(14px,1.4vw,17px);line-height:1.45;max-width:520px;margin:28px 0 48px;text-transform:none}
+.idx{border-top:1px solid var(--line)}
+.idx a{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line)}
+.idx a span:last-child{color:var(--mute)}
+
+/* work */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:48px 24px;align-items:end}
+.item{background:none;border:0;font:inherit;color:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.ph{aspect-ratio:2/3;background:var(--box);overflow:hidden}
+.ph.v{aspect-ratio:9/16}.ph.h{aspect-ratio:3/2}.item.wide{grid-column:span 2}
+.ph img,.ph video{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .3s}
+.item:hover img{opacity:.85}
+.cap{display:flex;flex-wrap:wrap;column-gap:10px;justify-content:space-between;margin-top:10px;color:var(--mute)}
+.cap b{font-weight:400;color:var(--ink)}
+.note{max-width:520px;margin-bottom:40px;font-size:14px;text-transform:none;line-height:1.5}
+
+/* rows that open */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-size:clamp(16px,2vw,22px);letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";color:var(--mute)}
+details[open] summary::after{content:"−"}
+summary:hover{color:var(--mute)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;padding:4px 0 32px}
+.body p{font-size:14px;line-height:1.5;text-transform:none;max-width:460px}
+ul{list-style:none}
+li{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+li span{color:var(--mute);text-align:right}
+
+/* contact */
+.mail{display:block;font-size:clamp(24px,4.5vw,52px);letter-spacing:-.03em;text-transform:none;margin-bottom:22px;overflow-wrap:anywhere}
+.links{display:flex;gap:22px}
+footer{display:flex;justify-content:space-between;padding:120px 24px 22px;color:var(--mute)}
+
+/* viewer */
+#view{position:fixed;inset:0;background:var(--bg);z-index:5;display:none;place-items:center;padding:60px 24px}
+#view.on{display:grid}
+#view .ph{height:min(84vh,1000px);max-width:100%;aspect-ratio:var(--ar,2/3)}#view .ph img{object-fit:contain}
+#view button{position:absolute;top:22px;right:24px;background:none;border:0;font:inherit;cursor:pointer;padding:6px}
+
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}.body{grid-template-columns:1fr}}
+@media(max-width:560px){header,main,footer{padding-left:16px;padding-right:16px}header nav{gap:14px}section{padding-top:110px}.intro{min-height:80svh}#view .ph{height:auto;width:100%}.item.wide{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header><div class="w">
+  <a href="#top" class="brand" aria-label="Anthony Renieris, top"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter"><path d="M3 27 9.5 5 16 27M6 19h7M19 27V5h5.5a5.5 5.5 0 0 1 0 11H19M24 16l5 11"/></svg>Anthony Renieris</a>
+  <nav><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main>
+
+  <!-- 1. Who he is -->
+  <section class="intro w" id="top">
+    <h1>Anthony<br>Renieris</h1>
+    <p class="sub">Photographer, videographer and certified lifeguard in the Greater Toronto Area. I make content for small businesses and events, and I like building things.</p>
+    <nav class="idx" aria-label="Sections">
+      <a href="#work"><span>Photo &amp; video</span><span>Work ↓</span></a>
+      <a href="#aquatics"><span>Lifeguard &amp; swim instruction</span><span>Certified ↓</span></a>
+      <a href="#about"><span>About</span><span>Experience ↓</span></a>
+    </nav>
+  </section>
+
+  <!-- 2. Work -->
+  <section class="w" id="work">
+    <div class="label"><span>Photo &amp; video</span><span>Nikon D750</span></div>
+    <p class="note">Event coverage, product shots and short-form reels. Most recent: photo, video and reels for Pink Pamplemousse Floral Design at markets and events.</p>
+    <!-- To add a photo, replace an empty .ph div with:
+         <div class="ph"><img src="img/photo1.jpg" alt="Short description"></div>
+         For a reel: <div class="ph v"><video src="img/reel1.mp4" muted loop playsinline autoplay></video></div> -->
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- 3. Everything else, folded -->
+  <section class="w" id="about">
+    <div class="label"><span>About</span><span>Click to open</span></div>
+
+    <details id="aquatics">
+      <summary>Lifeguard &amp; swim instruction</summary>
+      <div class="body">
+        <p>Certified through the Lifesaving Society. Available for pools, camps, private swim lessons and events.</p>
+        <ul>
+          <li>National Lifeguard<span>Valid to 03.2028</span></li>
+          <li>Swim Instructor<span>Valid to 08.2028</span></li>
+          <li>Lifesaving Instructor<span>Valid to 08.2028</span></li>
+          <li>Bronze Cross</li>
+          <li>Airway Management</li>
+          <li>Standard First Aid</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Photo &amp; video services</summary>
+      <div class="body">
+        <p>Photos, video and reels for events and small businesses. I shoot on site, edit, and plan what to post and when.</p>
+        <ul>
+          <li>Photography</li>
+          <li>Videography</li>
+          <li>Event content &amp; reels</li>
+          <li>Nikon D750<span>Camera</span></li>
+          <li>iPhone 17 Pro<span>Mobile</span></li>
+          <li>CapCut<span>Editing</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Experience</summary>
+      <div class="body">
+        <p>Customer service, fast-paced kitchens and running my own small businesses.</p>
+        <ul>
+          <li>Content, photo &amp; video<span>Pink Pamplemousse Floral Design</span></li>
+          <li>Cashier &amp; merchandiser<span>Home Hardware</span></li>
+          <li>Kitchen &amp; front of house<span>Greek Stop</span></li>
+          <li>Streetwear resale<span>Self</span></li>
+          <li>Snow removal<span>Self</span></li>
+          <li>Volunteer<span>Community</span></li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Recognition</summary>
+      <div class="body">
+        <p>Business competitions through school and DECA.</p>
+        <ul>
+          <li>CPA Be Unlimited, 1st place junior<span>U of Waterloo, 2026</span></li>
+          <li>DECA Ontario provincials<span>MTDM</span></li>
+          <li>DECA member<span>3 years</span></li>
+          <li>Business SHSM</li>
+        </ul>
+      </div>
+    </details>
+
+    <details>
+      <summary>Outside of work</summary>
+      <div class="body">
+        <p>Smart tech, functional design and making things myself. Currently learning more about AI, fashion and coding.</p>
+        <ul>
+          <li>Home Assistant<span>Smart home</span></li>
+          <li>Custom PC<span>Built</span></li>
+          <li>3D printing</li>
+          <li>AI tools</li>
+        </ul>
+      </div>
+    </details>
+  </section>
+
+  <!-- 4. Contact -->
+  <section class="w" id="contact">
+    <div class="label"><span>Contact</span><span>Open for work</span></div>
+    <a class="mail" href="mailto:musubi@anto9167.com">musubi@anto9167.com</a>
+    <div class="links">
+      <a href="https://www.instagram.com/_tony9167/" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/anto9167/" rel="noopener">LinkedIn</a>
+    </div>
+  </section>
+
+</main>
+
+<footer><span>Greater Toronto Area</span><span>© <span id="yr"></span></span></footer>
+
+<div id="view" role="dialog" aria-modal="true" aria-label="Viewer"><button type="button" id="close">Close</button><div class="ph" id="big"></div></div>
+
+<script>
+{
+// Work items: title, year, v:true for a vertical reel.
+const work = [
+  {src:"floral-table.jpg", t:"Pink Pamplemousse", k:"Event", alt:"Holiday dessert table with pears, cookies and pecan pie on a wooden cart"},
+  {src:"floral-arrangement.jpg", t:"Pink Pamplemousse", k:"Arrangement", alt:"Winter floral arrangement with eucalyptus, cedar, magnolia and ornamental kale at night"},
+  {src:"gorge-river.jpg", t:"Niagara Gorge", k:"Landscape", alt:"The Niagara River winding through a forested gorge"},
+  {src:"gorge-tree.jpg", t:"Niagara Gorge", k:"Landscape", alt:"Bare tree on rocks at the river's edge below the gorge cliffs"},
+  {src:"gorge-aerocar.jpg", t:"Niagara Gorge", k:"Landscape", alt:"Aero car crossing high above the Niagara River", wide:true}
+];
+const grid = document.getElementById('grid');
+grid.innerHTML = work.map((w,i) =>
+  `<button class="item${w.wide?' wide':''}" type="button" data-i="${i}"><div class="ph${w.wide?' h':''}"><img src="img/${w.src}" alt="${w.alt}" loading="lazy"></div><div class="cap"><b>${w.t}</b><span>${w.k}</span></div></button>`
+).join('');
+const view = document.getElementById('view'), big = document.getElementById('big');
+grid.addEventListener('click', e => {
+  const it = e.target.closest('.item'); if (!it) return;
+  const ph = it.querySelector('.ph');
+  big.innerHTML = ph.innerHTML;
+  view.style.setProperty('--ar', ph.classList.contains('h') ? '3/2' : '2/3');
+  view.classList.add('on');
+  document.getElementById('close').focus();
+});
+const shut = () => { view.classList.remove('on'); big.innerHTML = ''; };
+view.addEventListener('click', e => { if (e.target === view || e.target.id === 'close') shut(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
+
+// Links to the lifeguard section open its row.
+document.querySelectorAll('a[href="#aquatics"]').forEach(a => a.addEventListener('click', () => { document.getElementById('aquatics').open = true; }));
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+}
+</script>
+</body>
+</html>
