@@ -201,23 +201,29 @@ footer{display:flex;justify-content:space-between;padding:120px 24px 22px;color:
 <script>
 {
 // Work items: title, year, v:true for a vertical reel.
+// To add a reel: put the .mp4 in the img folder, then add a line like:
+//   {video:"reel1.mp4", t:"Pink Pamplemousse", k:"Reel", alt:"Short description"},
 const work = [
+  {video:"event-recap.mp4", poster:"event-recap.jpg", t:"Pink Pamplemousse", k:"Workshop reel", alt:"Recap reel of the Pink Pamplemousse holiday centerpiece workshop"},
   {src:"floral-table.jpg", t:"Pink Pamplemousse", k:"Event", alt:"Holiday dessert table with pears, cookies and pecan pie on a wooden cart"},
   {src:"floral-arrangement.jpg", t:"Pink Pamplemousse", k:"Arrangement", alt:"Winter floral arrangement with eucalyptus, cedar, magnolia and ornamental kale at night"},
   {src:"gorge-river.jpg", t:"Niagara Gorge", k:"Landscape", alt:"The Niagara River winding through a forested gorge"},
   {src:"gorge-tree.jpg", t:"Niagara Gorge", k:"Landscape", alt:"Bare tree on rocks at the river's edge below the gorge cliffs"},
-  {src:"gorge-aerocar.jpg", t:"Niagara Gorge", k:"Landscape", alt:"Aero car crossing high above the Niagara River", wide:true}
+  {src:"gorge-aerocar.jpg", t:"Niagara Gorge", k:"Landscape", alt:"Aero car crossing high above the Niagara River"}
 ];
 const grid = document.getElementById('grid');
 grid.innerHTML = work.map((w,i) =>
-  `<button class="item${w.wide?' wide':''}" type="button" data-i="${i}"><div class="ph${w.wide?' h':''}"><img src="img/${w.src}" alt="${w.alt}" loading="lazy"></div><div class="cap"><b>${w.t}</b><span>${w.k}</span></div></button>`
+  `<button class="item${w.wide?' wide':''}" type="button" data-i="${i}"><div class="ph${w.wide?' h':w.video?' v':''}">${w.video
+    ? `<video src="img/${w.video}"${w.poster?` poster="img/${w.poster}"`:''} muted loop playsinline autoplay preload="metadata" aria-label="${w.alt}"></video>`
+    : `<img src="img/${w.src}" alt="${w.alt}" loading="lazy">`}</div><div class="cap"><b>${w.t}</b><span>${w.k}</span></div></button>`
 ).join('');
 const view = document.getElementById('view'), big = document.getElementById('big');
 grid.addEventListener('click', e => {
   const it = e.target.closest('.item'); if (!it) return;
   const ph = it.querySelector('.ph');
   big.innerHTML = ph.innerHTML;
-  view.style.setProperty('--ar', ph.classList.contains('h') ? '3/2' : '2/3');
+  const v = big.querySelector('video'); if (v) { v.controls = true; v.muted = false; v.play().catch(()=>{}); }
+  view.style.setProperty('--ar', ph.classList.contains('h') ? '3/2' : ph.classList.contains('v') ? '9/16' : '2/3');
   view.classList.add('on');
   document.getElementById('close').focus();
 });
